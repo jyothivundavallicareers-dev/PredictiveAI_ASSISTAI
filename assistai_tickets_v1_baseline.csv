@@ -1,0 +1,26 @@
+ticket_id,ticket_text,channel,customer_type,category_true,priority_true,data_version
+TCK-0001,Login failed. User reports login failed while using the application.,Portal,Paid,Authentication Issue,Medium,v1_baseline
+TCK-0002,System down. User reports system down while using the application.,Web,Free,System Outage,Critical,v1_baseline
+TCK-0003,Invalid credentials. User reports invalid credentials while using the application.,Mobile App,Free,Authentication Issue,Medium,v1_baseline
+TCK-0004,Payment failed. User reports payment failed while using the application.,Web,Free,Payment Issue,High,v1_baseline
+TCK-0005,Refund pending. User reports refund pending while using the application.,Web,Paid,Payment Issue,High,v1_baseline
+TCK-0006,503 error. User reports 503 error while using the application.,Portal,Paid,System Outage,Critical,v1_baseline
+TCK-0007,Payment failed. User reports payment failed while using the application.,Portal,Paid,Payment Issue,High,v1_baseline
+TCK-0008,Unauthorized access. User reports unauthorized access while using the application.,Web,Free,Security Issue,Critical,v1_baseline
+TCK-0009,Suspicious login. User reports suspicious login while using the application.,Web,Paid,Security Issue,Critical,v1_baseline
+TCK-0010,Password reset. User reports password reset while using the application.,Mobile App,Paid,Authentication Issue,Medium,v1_baseline
+TCK-0011,Refund pending. User reports refund pending while using the application.,Mobile App,Free,Payment Issue,High,v1_baseline
+TCK-0012,Data mismatch. User reports data mismatch while using the application.,Portal,Paid,Reporting Issue,Medium,v1_baseline
+TCK-0013,Suspicious login. User reports suspicious login while using the application.,Portal,Free,Security Issue,Critical,v1_baseline
+TCK-0014,Refund pending. User reports refund pending while using the application.,Web,Paid,Payment Issue,High,v1_baseline
+TCK-0015,Login failed. User reports login failed while using the application.,Web,Paid,Authentication Issue,Medium,v1_baseline
+TCK-0016,Export option. User reports export option while using the application.,Portal,Paid,Feature Request,Low,v1_baseline
+TCK-0017,High latency. User reports high latency while using the application.,Mobile App,Free,Performance Issue,Medium,v1_baseline
+TCK-0018,Dark mode. User reports dark mode while using the application.,Portal,Free,Feature Request,Low,v1_baseline
+TCK-0019,Timeout error. User reports timeout error while using the application.,Portal,Free,Performance Issue,Medium,v1_baseline
+TCK-0020,High latency. User reports high latency while using the application.,Mobile App,Paid,Performance Issue,Medium,v1_baseline
+TCK-0021,Service unavailable. User reports service unavailable while using the application.,Mobile App,Free,System Outage,Critical,v1_baseline
+TCK-0022,System down. User reports system down while using the application.,Mobile App,Paid,System Outage,Critical,v1_baseline
+TCK-0023,Request feature. User reports request feature while using the application.,Web,Paid,Feature Request,Low,v1_baseline
+TCK-0024,Service unavailable. User reports service unavailable while using the application.,Mobile App,Paid,System Outage,Critical,v1_baseline
+TCK-0025,Email not received. User reports email not received while using the application.,Mobile App,Free,Notification Issue,Low,v1_baseline

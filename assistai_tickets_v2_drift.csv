@@ -1,0 +1,26 @@
+ticket_id,ticket_text,channel,customer_type,category_true,priority_true,data_version
+TCK-0026,Service unavailable. User reports service unavailable while using the application.,Portal,Enterprise,System Outage,Critical,v2_drift
+TCK-0027,Security anomaly detected. System flagged geo-anomalous login attempt during routine monitoring.,API,Enterprise,Security Issue,Critical,v2_drift
+TCK-0028,Login failed. User reports login failed while using the application.,Email,Paid,Authentication Issue,Medium,v2_drift
+TCK-0029,Security anomaly detected. System flagged unrecognized device fingerprint during routine monitoring.,Portal,Enterprise,Security Issue,Critical,v2_drift
+TCK-0030,Refund pending. User reports refund pending while using the application.,API,Enterprise,Payment Issue,High,v2_drift
+TCK-0031,Security anomaly detected. System flagged geo-anomalous login attempt during routine monitoring.,Portal,Paid,Security Issue,Critical,v2_drift
+TCK-0032,Dark mode. User reports dark mode while using the application.,API,Paid,Feature Request,Low,v2_drift
+TCK-0033,Dark mode. User reports dark mode while using the application.,Email,Paid,Feature Request,Low,v2_drift
+TCK-0034,Suspicious login. User reports suspicious login while using the application.,API,Paid,Security Issue,Critical,v2_drift
+TCK-0035,Security anomaly detected. System flagged MFA fatigue attack suspected during routine monitoring.,Portal,Paid,Security Issue,Critical,v2_drift
+TCK-0036,Payment failed. User reports payment failed while using the application.,Email,Paid,Payment Issue,High,v2_drift
+TCK-0037,Email not received. User reports email not received while using the application.,API,Paid,Notification Issue,Low,v2_drift
+TCK-0038,Timeout error. User reports timeout error while using the application.,API,Paid,Performance Issue,Medium,v2_drift
+TCK-0039,Dark mode. User reports dark mode while using the application.,Portal,Paid,Feature Request,Low,v2_drift
+TCK-0040,Security anomaly detected. System flagged MFA fatigue attack suspected during routine monitoring.,Portal,Enterprise,Security Issue,Critical,v2_drift
+TCK-0041,Security anomaly detected. System flagged MFA fatigue attack suspected during routine monitoring.,Email,Paid,Security Issue,Critical,v2_drift
+TCK-0042,Security anomaly detected. System flagged credential stuffing detected during routine monitoring.,Email,Paid,Security Issue,Critical,v2_drift
+TCK-0043,Security anomaly detected. System flagged geo-anomalous login attempt during routine monitoring.,Portal,Enterprise,Security Issue,Critical,v2_drift
+TCK-0044,Security anomaly detected. System flagged unrecognized device fingerprint during routine monitoring.,API,Enterprise,Security Issue,Critical,v2_drift
+TCK-0045,503 error. User reports 503 error while using the application.,Email,Paid,System Outage,Critical,v2_drift
+TCK-0046,Invalid credentials. User reports invalid credentials while using the application.,Portal,Enterprise,Authentication Issue,Medium,v2_drift
+TCK-0047,Email not received. User reports email not received while using the application.,API,Paid,Notification Issue,Low,v2_drift
+TCK-0048,Amount deducted. User reports amount deducted while using the application.,Email,Paid,Payment Issue,High,v2_drift
+TCK-0049,System down. User reports system down while using the application.,Email,Enterprise,System Outage,Critical,v2_drift
+TCK-0050,High latency. User reports high latency while using the application.,Email,Enterprise,Performance Issue,Medium,v2_drift

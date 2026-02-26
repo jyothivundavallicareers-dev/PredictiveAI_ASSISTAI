@@ -1,0 +1,15 @@
+# Prompt modes
+PROMPT_BASELINE = "baseline"
+PROMPT_FEWSHOT = "fewshot"
+
+# Default experiment settings
+DEFAULT_PROMPT_TYPE = PROMPT_BASELINE
+DEFAULT_FEWSHOT_ENABLED = True
+
+# Evaluation
+ENABLE_CONFUSION_MATRIX = True
+ENABLE_DRIFT_ANALYSIS = True
+
+# Safety
+FAIL_ON_NON_JSON = False
+LOG_RAW_MODEL_OUTPUT = True

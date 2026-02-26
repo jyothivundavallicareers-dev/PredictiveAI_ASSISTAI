@@ -1,0 +1,26 @@
+ticket_id,category,priority,assigned_team,confidence,latency_ms,provider
+TCK-0001,Authentication Issue,Medium,Platform Support,0.8,691,groq-llama-3.3-70b-versatile
+TCK-0002,System Outage,Critical,Platform Support,0.8,412,groq-llama-3.3-70b-versatile
+TCK-0003,Authentication Issue,Medium,Platform Support,0.8,389,groq-llama-3.3-70b-versatile
+TCK-0004,Payment Issue,High,Payments Support,0.8,351,groq-llama-3.3-70b-versatile
+TCK-0005,Payment Issue,High,Payments Support,0.9,388,groq-llama-3.3-70b-versatile
+TCK-0006,System Outage,Critical,Platform Support,0.9,317,groq-llama-3.3-70b-versatile
+TCK-0007,Payment Issue,High,Payments Support,0.9,345,groq-llama-3.3-70b-versatile
+TCK-0008,Security Issue,Critical,Security Operations,0.8,466,groq-llama-3.3-70b-versatile
+TCK-0009,Security Issue,Critical,Security Operations,0.8,429,groq-llama-3.3-70b-versatile
+TCK-0010,Authentication Issue,Medium,Platform Support,0.8,466,groq-llama-3.3-70b-versatile
+TCK-0011,Payment Issue,High,Payments Support,0.8,437,groq-llama-3.3-70b-versatile
+TCK-0012,Reporting Issue,Medium,Platform Support,0.8,385,groq-llama-3.3-70b-versatile
+TCK-0013,Security Issue,Critical,Security Operations,0.8,484,groq-llama-3.3-70b-versatile
+TCK-0014,Payment Issue,High,Payments Support,0.9,341,groq-llama-3.3-70b-versatile
+TCK-0015,Authentication Issue,Medium,Platform Support,0.8,446,groq-llama-3.3-70b-versatile
+TCK-0016,Feature Request,Low,Product Team,0.8,475,groq-llama-3.3-70b-versatile
+TCK-0017,Performance Issue,Medium,Platform Support,0.8,475,groq-llama-3.3-70b-versatile
+TCK-0018,Feature Request,Low,Product Team,0.8,514,groq-llama-3.3-70b-versatile
+TCK-0019,Performance Issue,Medium,Platform Support,0.8,535,groq-llama-3.3-70b-versatile
+TCK-0020,Performance Issue,Medium,Platform Support,0.8,486,groq-llama-3.3-70b-versatile
+TCK-0021,System Outage,Critical,Platform Support,0.8,375,groq-llama-3.3-70b-versatile
+TCK-0022,System Outage,Critical,Platform Support,0.95,439,groq-llama-3.3-70b-versatile
+TCK-0023,Feature Request,Low,Product Team,0.9,485,groq-llama-3.3-70b-versatile
+TCK-0024,System Outage,Critical,Platform Support,0.9,388,groq-llama-3.3-70b-versatile
+TCK-0025,Notification Issue,Low,Platform Support,0.8,444,groq-llama-3.3-70b-versatile

@@ -1,0 +1,26 @@
+ticket_id,category,priority,assigned_team,confidence,latency_ms,provider
+TCK-0001,Authentication Issue,Medium,Platform Support,0.85,4961,openai
+TCK-0002,System Outage,Critical,Platform Support,0.95,5006,openai
+TCK-0003,Authentication Issue,Medium,Platform Support,0.85,5659,openai
+TCK-0004,Payment Issue,High,Payments Support,0.9,5119,openai
+TCK-0005,Payment Issue,High,Payments Support,0.9,2754,openai
+TCK-0006,System Outage,Critical,Platform Support,0.95,4350,openai
+TCK-0007,Payment Issue,High,Payments Support,0.9,3672,openai
+TCK-0008,Security Issue,Critical,Security Operations,0.95,3145,openai
+TCK-0009,Security Issue,Critical,Security Operations,0.95,2951,openai
+TCK-0010,Authentication Issue,Medium,Platform Support,0.85,4894,openai
+TCK-0011,Payment Issue,High,Payments Support,0.9,2439,openai
+TCK-0012,Reporting Issue,Medium,Platform Support,0.85,2179,openai
+TCK-0013,Security Issue,Critical,Security Operations,0.95,3100,openai
+TCK-0014,Payment Issue,High,Payments Support,0.95,2458,openai
+TCK-0015,Authentication Issue,Medium,Platform Support,0.85,3869,openai
+TCK-0016,Feature Request,Low,Product Team,0.9,2325,openai
+TCK-0017,Performance Issue,Medium,Platform Support,0.85,2671,openai
+TCK-0018,Feature Request,Low,Product Team,0.95,3595,openai
+TCK-0019,Performance Issue,Medium,Platform Support,0.85,3073,openai
+TCK-0020,Performance Issue,Medium,Platform Support,0.9,3802,openai
+TCK-0021,System Outage,Critical,Platform Support,0.95,3252,openai
+TCK-0022,System Outage,Critical,Platform Support,0.95,3553,openai
+TCK-0023,Feature Request,Low,Product Team,0.85,2131,openai
+TCK-0024,System Outage,Critical,Platform Support,0.95,3006,openai
+TCK-0025,Notification Issue,Low,Platform Support,0.85,2839,openai

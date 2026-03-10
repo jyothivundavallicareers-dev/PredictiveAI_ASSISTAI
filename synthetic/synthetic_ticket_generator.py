@@ -112,10 +112,11 @@ data_v2 = [
 df_v2 = pd.DataFrame(data_v2)
 
 # -------------------------------
-# Save Outputs
+# Save Outputs (place files inside synthetic/ for consistency)
 # -------------------------------
-df_v1.to_csv("assistai_tickets_v1_baseline.csv", index=False)
-df_v2.to_csv("assistai_tickets_v2_drift.csv", index=False)
+output_dir = "synthetic"
+df_v1.to_csv(f"{output_dir}/assistai_tickets_v1_baseline.csv", index=False)
+df_v2.to_csv(f"{output_dir}/assistai_tickets_v2_drift.csv", index=False)
 
 print("-" * 50)
 print("SUCCESS: Synthetic datasets generated")

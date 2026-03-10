@@ -8,7 +8,7 @@ from prompts.prompt_builder import build_prompt
 
 
 def run_openai_pipeline(
-    input_csv="assistai_tickets_v1_baseline.csv",
+    input_csv=os.path.join("synthetic", "assistai_tickets_v1_baseline.csv"),
     output_csv="data/openai_predictions_v1.csv",
     fewshot=True,
     limit=None
@@ -34,6 +34,8 @@ def run_openai_pipeline(
             "category": out.get("category"),
             "priority": out.get("priority"),
             "assigned_team": out.get("assigned_team"),
+            "summary": out.get("summary"),
+            "suggested_actions": out.get("suggested_actions"),
             "confidence": out.get("confidence"),
             "latency_ms": out.get("latency_ms"),
             "provider": out.get("provider")

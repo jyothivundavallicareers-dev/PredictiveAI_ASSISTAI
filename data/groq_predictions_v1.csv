@@ -1,26 +1,26 @@
-ticket_id,category,priority,assigned_team,confidence,latency_ms,provider
-TCK-0001,Authentication Issue,Medium,Platform Support,0.8,691,groq-llama-3.3-70b-versatile
-TCK-0002,System Outage,Critical,Platform Support,0.8,412,groq-llama-3.3-70b-versatile
-TCK-0003,Authentication Issue,Medium,Platform Support,0.8,389,groq-llama-3.3-70b-versatile
-TCK-0004,Payment Issue,High,Payments Support,0.8,351,groq-llama-3.3-70b-versatile
-TCK-0005,Payment Issue,High,Payments Support,0.9,388,groq-llama-3.3-70b-versatile
-TCK-0006,System Outage,Critical,Platform Support,0.9,317,groq-llama-3.3-70b-versatile
-TCK-0007,Payment Issue,High,Payments Support,0.9,345,groq-llama-3.3-70b-versatile
-TCK-0008,Security Issue,Critical,Security Operations,0.8,466,groq-llama-3.3-70b-versatile
-TCK-0009,Security Issue,Critical,Security Operations,0.8,429,groq-llama-3.3-70b-versatile
-TCK-0010,Authentication Issue,Medium,Platform Support,0.8,466,groq-llama-3.3-70b-versatile
-TCK-0011,Payment Issue,High,Payments Support,0.8,437,groq-llama-3.3-70b-versatile
-TCK-0012,Reporting Issue,Medium,Platform Support,0.8,385,groq-llama-3.3-70b-versatile
-TCK-0013,Security Issue,Critical,Security Operations,0.8,484,groq-llama-3.3-70b-versatile
-TCK-0014,Payment Issue,High,Payments Support,0.9,341,groq-llama-3.3-70b-versatile
-TCK-0015,Authentication Issue,Medium,Platform Support,0.8,446,groq-llama-3.3-70b-versatile
-TCK-0016,Feature Request,Low,Product Team,0.8,475,groq-llama-3.3-70b-versatile
-TCK-0017,Performance Issue,Medium,Platform Support,0.8,475,groq-llama-3.3-70b-versatile
-TCK-0018,Feature Request,Low,Product Team,0.8,514,groq-llama-3.3-70b-versatile
-TCK-0019,Performance Issue,Medium,Platform Support,0.8,535,groq-llama-3.3-70b-versatile
-TCK-0020,Performance Issue,Medium,Platform Support,0.8,486,groq-llama-3.3-70b-versatile
-TCK-0021,System Outage,Critical,Platform Support,0.8,375,groq-llama-3.3-70b-versatile
-TCK-0022,System Outage,Critical,Platform Support,0.95,439,groq-llama-3.3-70b-versatile
-TCK-0023,Feature Request,Low,Product Team,0.9,485,groq-llama-3.3-70b-versatile
-TCK-0024,System Outage,Critical,Platform Support,0.9,388,groq-llama-3.3-70b-versatile
-TCK-0025,Notification Issue,Low,Platform Support,0.8,444,groq-llama-3.3-70b-versatile
+ticket_id,category,priority,assigned_team,summary,suggested_actions,confidence,latency_ms,provider
+TCK-0001,Authentication Issue,Medium,Platform Support,User is experiencing a login failure while using the application.,"['Verify user credentials', 'Check application configuration']",0.8,648,groq-llama-3.3-70b-versatile
+TCK-0002,System Outage,Critical,Platform Support,System reported down by user while using the application,"['Investigate system status', 'Check application logs', 'Notify development team']",0.9,372,groq-llama-3.3-70b-versatile
+TCK-0003,Authentication Issue,Medium,Platform Support,User reports invalid credentials while using the mobile application.,"['Verify user credentials', 'Check application configuration']",0.8,484,groq-llama-3.3-70b-versatile
+TCK-0004,Payment Issue,High,Payments Support,User reports payment failure while using the application,"['Investigate payment processing logs', 'Verify user account and payment method']",0.8,370,groq-llama-3.3-70b-versatile
+TCK-0005,Payment Issue,High,Payments Support,User reports a refund pending issue while using the application,"['Investigate refund status', 'Verify user account information']",0.8,468,groq-llama-3.3-70b-versatile
+TCK-0006,System Outage,Critical,Platform Support,User reports 503 error while using the application,"['Investigate server status', 'Check application logs']",0.9,315,groq-llama-3.3-70b-versatile
+TCK-0007,Payment Issue,High,Payments Support,Payment failed for a paid customer while using the application,"['Investigate payment processing logs', 'Verify user account and payment information']",0.8,541,groq-llama-3.3-70b-versatile
+TCK-0008,Security Issue,Critical,Security Operations,User reports unauthorized access while using the application.,"['Investigate the incident', 'Verify user account security', 'Check for any suspicious activity']",0.8,466,groq-llama-3.3-70b-versatile
+TCK-0009,Security Issue,Critical,Security Operations,User reports suspicious login while using the application,"['Investigate the login activity', 'Verify user account security']",0.8,414,groq-llama-3.3-70b-versatile
+TCK-0010,Authentication Issue,Medium,Platform Support,User reports password reset while using the mobile application.,"['Investigate recent application updates', 'Check for known authentication issues']",0.8,380,groq-llama-3.3-70b-versatile
+TCK-0011,Payment Issue,High,Payments Support,User reports a refund pending issue while using the mobile application.,"['Investigate refund status', 'Verify user account information']",0.8,495,groq-llama-3.3-70b-versatile
+TCK-0012,Reporting Issue,Medium,Platform Support,User reports data mismatch while using the application,"['Verify data integrity', 'Check application logs for errors']",0.8,449,groq-llama-3.3-70b-versatile
+TCK-0013,Security Issue,Critical,Security Operations,User reports suspicious login while using the application.,"['Investigate the suspicious login activity', 'Verify user account security']",0.8,536,groq-llama-3.3-70b-versatile
+TCK-0014,Payment Issue,High,Payments Support,User reports a refund pending issue while using the application,"['Verify refund status', 'Check payment processing logs']",0.9,370,groq-llama-3.3-70b-versatile
+TCK-0015,Authentication Issue,Medium,Platform Support,User is experiencing a login failure while using the application.,"['Verify user credentials', 'Check application logs for errors']",0.8,404,groq-llama-3.3-70b-versatile
+TCK-0016,Feature Request,Low,Product Team,User reports needing an export option while using the application.,"[""Review the application's current export functionality"", 'Consider adding an export option if it does not already exist']",0.8,439,groq-llama-3.3-70b-versatile
+TCK-0017,Performance Issue,Medium,Platform Support,User reports high latency while using the mobile application.,"['Investigate server load and response times', 'Check for recent code changes or updates']",0.8,431,groq-llama-3.3-70b-versatile
+TCK-0018,Feature Request,Low,Product Team,User reports using dark mode in the application,"[""Gather more information on the user's experience"", 'Review existing feature requests for dark mode']",0.8,442,groq-llama-3.3-70b-versatile
+TCK-0019,Performance Issue,Medium,Platform Support,User reports a timeout error while using the application.,"['Investigate application logs for timeout errors', 'Check server performance and resource utilization']",0.8,979,groq-llama-3.3-70b-versatile
+TCK-0020,Performance Issue,Medium,Platform Support,User reports high latency while using the application.,"['Investigate server load and response times', 'Check for recent code changes or updates']",0.8,512,groq-llama-3.3-70b-versatile
+TCK-0021,System Outage,Critical,Platform Support,User reports service unavailable while using the mobile application.,"['Investigate the cause of the system outage', 'Check application and server logs for errors']",0.9,376,groq-llama-3.3-70b-versatile
+TCK-0022,System Outage,Critical,Platform Support,System reported down by user while using the application,"['Investigate system status', 'Check application logs', 'Notify development team']",0.9,370,groq-llama-3.3-70b-versatile
+TCK-0023,Feature Request,Low,Product Team,Customer is requesting a new feature while using the application.,"['Review the feature request', 'Respond to the customer with an update on the feature request status']",0.9,395,groq-llama-3.3-70b-versatile
+TCK-0024,System Outage,Critical,Platform Support,User reports service unavailable while using the mobile application.,"['Investigate system status', 'Check for recent platform updates', 'Verify user account status']",0.9,476,groq-llama-3.3-70b-versatile
+TCK-0025,Notification Issue,Low,Platform Support,User reports not receiving email while using the mobile application.,"['Verify email settings in the application', 'Check email spam folder']",0.8,527,groq-llama-3.3-70b-versatile

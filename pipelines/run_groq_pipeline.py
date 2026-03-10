@@ -5,7 +5,7 @@ import os
 from llm_clients.groq_client import call_groq_json
 from prompts.prompt_builder import build_prompt
 
-def run_groq_pipeline(input_csv="assistai_tickets_v1_baseline.csv", output_csv="data/groq_predictions_v1.csv", limit=None):
+def run_groq_pipeline(input_csv=os.path.join("synthetic", "assistai_tickets_v1_baseline.csv"), output_csv="data/groq_predictions_v1.csv", limit=None):
     print("🚀 Starting Groq Pipeline...")
     
     if not os.path.exists(input_csv):
@@ -36,6 +36,8 @@ def run_groq_pipeline(input_csv="assistai_tickets_v1_baseline.csv", output_csv="
             "category": out.get("category", "N/A"),
             "priority": out.get("priority", "N/A"),
             "assigned_team": out.get("assigned_team", "N/A"),
+            "summary": out.get("summary", ""),
+            "suggested_actions": out.get("suggested_actions", []),
             "confidence": out.get("confidence", 0),
             "latency_ms": out.get("latency_ms", 0),
             "provider": out.get("provider", "groq-llama3")

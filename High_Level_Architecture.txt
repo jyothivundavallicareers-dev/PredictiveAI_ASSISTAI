@@ -1,0 +1,102 @@
+┌─────────────────────────────────────────────────────────────────┐
+│                          MAIN ENTRY POINT                        │
+│                          main.py                                 │
+│         (Choose: "openai" or "groq" LLM provider)               │
+└────────────────────────┬────────────────────────────────────────┘
+                         │
+        ┌────────────────┴────────────────┐
+        │                                 │
+   ┌────▼──────────────┐         ┌───────▼────────────┐
+   │  OpenAI Pipeline  │         │   Groq Pipeline    │
+   │  (GPT-4o)         │         │   (Llama 3.3)      │
+   │  run_openai_      │         │   run_groq_        │
+   │  pipeline.py      │         │   pipeline.py      │
+   └────┬──────────────┘         └───────┬────────────┘
+        │                                 │
+        │  ┌──────────────────────────────┘
+        │  │
+        └──▼────────────────────────────────────────┐
+           │                                        │
+      ┌────▼─────────────────────────────────────┐ │
+      │   CONFIG LAYER                           │ │
+      │  • config/experiment_config.py           │ │
+      │  • config/openai_config.py               │ │
+      │  • config/gemini_config.py               │ │
+      │  • config/groq_config.py (if enabled)    │ │
+      └────┬──────────────────────────────────────┘ │
+           │                                        │
+      ┌────▼──────────────────────────────────────┐ │
+      │   PROMPT BUILDING                         │ │
+      │  • prompt_builder.py                      │ │
+      │  • base_prompt_v1.py (fixed template)    │ │
+      │  • fewshot_examples_v1.py (examples)     │ │
+      └────┬──────────────────────────────────────┘ │
+           │                                        │
+      ┌────▼──────────────────────────────────────┐ │
+      │    LLM CLIENT LAYER                      │ │
+      │    llm_clients/                          │ │
+      │  • openai_client.py                      │ │
+      │  • groq_client.py                        │ │
+      │  • gemini_client.py                      │ │
+      │                                          │ │
+      │  Each client handles:                    │ │
+      │  - API auth (from environment)           │ │
+      │  - JSON response parsing                 │ │
+      │  - Error handling                        │ │
+      │  - Latency measurement                   │ │
+      └────┬──────────────────────────────────────┘ │
+           │◄─────────────────────────────────────┘
+           │
+      ┌────▼──────────────────────────────────────┐
+      │   DATA SOURCES                            │
+      │  • assistai_tickets_v1_baseline.csv       │
+      │  • assistai_tickets_v2_drift.csv          │
+      │                                           │
+      │  Input fields:                            │
+      │  - ticket_id                              │
+      │  - ticket_text / description              │
+      │  - True labels (priority, category)       │
+      └────┬──────────────────────────────────────┘
+           │
+      ┌────▼──────────────────────────────────────┐
+      │   PREDICTIONS OUTPUT (CSV)                │
+      │   data/                                   │
+      │  • openai_predictions_v1.csv              │
+      │  • groq_predictions_v1.csv                │
+      │  • gemini_predictions_v1.csv              │
+      │                                           │
+      │  Output columns:                          │
+      │  - ticket_id, category, priority          │
+      │  - assigned_team, confidence              │
+      │  - summary, suggested_actions             │
+      │  - latency_ms, provider                   │
+      └────┬──────────────────────────────────────┘
+           │
+      ┌────▼──────────────────────────────────────┐
+      │   EVALUATION PIPELINE                     │
+      │   run_evaluation.py                       │
+      └────┬──────────────────────────────────────┘
+           │
+     ┌─────┴──────────────────────┬────────────────┐
+     │                            │                │
+┌────▼──────────────┐   ┌────────▼───────┐  ┌────▼────────────┐
+│  METRICS          │   │  CONFUSION     │  │  DRIFT DETECTION│
+│  evaluation/      │   │  MATRIX        │  │  evaluation/    │
+│  metrics.py       │   │  confusion.py  │  │  drift.py       │
+│                   │   │                │  │                 │
+│ • Accuracy        │   │ • Class-wise   │  │ • Channel drift │
+│ • Precision       │   │   performance  │  │ • Customer type │
+│ • Recall          │   │ • Distributions│  │ • Keyword shift │
+└───────────────────┘   └────────────────┘  └─────────────────┘
+     │                            │                │
+     └─────────────┬──────────────┴────────────────┘
+                   │
+           ┌───────▼────────────┐
+           │  REPORT GENERATION │
+           │  report_utils.py   │
+           │                    │
+           │ • Accuracy report  │
+           │ • Drift report     │
+           │ • Comparative      │
+           │   analysis         │
+           └────────────────────┘

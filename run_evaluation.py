@@ -4,13 +4,14 @@ from evaluation.metrics import compute_accuracy
 from evaluation.drift import channel_drift, customer_type_drift, keyword_drift
 from evaluation.confusion import build_confusion_matrix, print_confusion_matrix
 from evaluation.report_utils import print_accuracy_report, print_drift_report
+from evaluation.ai_eval import run_ai_evals, print_ai_eval_report
 
 def main():
-    # 1. SETUP PATHS
-    baseline_path = "assistai_tickets_v1_baseline.csv"
-    drift_path = "assistai_tickets_v2_drift.csv"
+    # 1. SETUP PATHS (files moved into synthetic/)
+    baseline_path = os.path.join("synthetic", "assistai_tickets_v1_baseline.csv")
+    drift_path = os.path.join("synthetic", "assistai_tickets_v2_drift.csv")
     
-    # Model prediction files
+    # Model prediction files (unchanged location)
     models = {
         "Groq (Llama 3.3)": "data/groq_predictions_v1.csv",
         "OpenAI (GPT-4o)": "data/openai_predictions_v1.csv"
@@ -67,6 +68,57 @@ def main():
         print(f"\nOVERALL SYSTEM HEALTH: {status}")
     else:
         print("⏩ Skipping Drift: Need both V1 and V2 CSV files.")
+
+    # --- SECTION 3: AI-BASED EVALUATION ---
+    print("\n" + "="*70)
+    print("🤖 RUNNING AI-BASED EVALUATION (GPT-4o Judge)")
+    print("="*70)
+    
+    if os.path.exists(baseline_path):
+        df_tickets = pd.read_csv(baseline_path)
+        df_true = pd.read_csv(baseline_path)
+        
+        # Evaluate OpenAI predictions
+        openai_pred_path = "data/openai_predictions_v1.csv"
+        if os.path.exists(openai_pred_path):
+            print("\n🔍 Evaluating OpenAI (GPT-4o) predictions...")
+            df_openai_pred = pd.read_csv(openai_pred_path)
+            
+            # Run AI evaluations (sample first 5 for quick test, remove sample_size for full run)
+            eval_df_openai = run_ai_evals(
+                df_tickets, 
+                df_true, 
+                df_openai_pred,
+                output_csv="data/ai_evals_openai_v1.csv",
+                sample_size=5,  # Change to None for full evaluation
+                delay=1.0
+            )
+            
+            print_ai_eval_report(eval_df_openai)
+        else:
+            print(f"⏩ Skipping OpenAI eval: {openai_pred_path} not found")
+        
+        # Evaluate Groq predictions
+        groq_pred_path = "data/groq_predictions_v1.csv"
+        if os.path.exists(groq_pred_path):
+            print("\n🔍 Evaluating Groq (Llama 3.3) predictions...")
+            df_groq_pred = pd.read_csv(groq_pred_path)
+            
+            # Run AI evaluations (sample first 5 for quick test, remove sample_size for full run)
+            eval_df_groq = run_ai_evals(
+                df_tickets,
+                df_true,
+                df_groq_pred,
+                output_csv="data/ai_evals_groq_v1.csv",
+                sample_size=5,  # Change to None for full evaluation
+                delay=1.0
+            )
+            
+            print_ai_eval_report(eval_df_groq)
+        else:
+            print(f"⏩ Skipping Groq eval: {groq_pred_path} not found")
+    else:
+        print(f"❌ Error: Baseline file {baseline_path} not found.")
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASSISTAI Code Flow - Presentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .diagram-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .diagram-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+        
+        .diagram-section h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .diagram-section .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            overflow: auto;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 5px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+        }
+        
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .info-box strong {
+            color: #667eea;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .diagram-section {
+                page-break-after: always;
+                box-shadow: none;
+                margin-bottom: 50px;
+            }
+        }
+        
+        .screenshot-guide {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 ASSISTAI</h1>
+            <p>Multi-LLM Ticket Classification & AI Evaluation Framework</p>
+        </div>
+        
+        <div class="screenshot-guide">
+            <strong>📸 How to Save as Image:</strong><br><br>
+            <strong>Option 1 (Simplest):</strong>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Press <code>F12</code> to open DevTools → Click element inspector</li>
+                <li>Right-click on any diagram → "Screenshot Node" or use DevTools screenshot tool</li>
+            </ul>
+            <strong>Option 2 (Best Quality):</strong>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Use <strong><a href="https://mermaid.live" target="_blank" style="color: #0066cc;">mermaid.live</a></strong> - paste diagram code, export as PNG/SVG</li>
+            </ul>
+            <strong>Option 3 (Batch Export):</strong>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Install Mermaid CLI: <code>npm install -g @mermaid-js/mermaid-cli</code></li>
+                <li>Save diagram code to <code>.mmd</code> file, convert: <code>mmdc -i diagram.mmd -o diagram.png</code></li>
+            </ul>
+        </div>
+        
+        <!-- DIAGRAM 1: Code Flow -->
+        <div class="diagram-section">
+            <h2>1️⃣ Code Execution Flow</h2>
+            <p class="subtitle">Complete pipeline from data input to final evaluation</p>
+            <div class="mermaid">
+graph TD
+    Start([User Runs Code]) --> Main["<b>main.py</b><br/>python main.py openai/groq"]
+    
+    Main --> Choice{Choose<br/>Provider?}
+    
+    Choice -->|openai| OpenAI["<b>run_openai_pipeline.py</b><br/>Initialize OpenAI Client"]
+    Choice -->|groq| Groq["<b>run_groq_pipeline.py</b><br/>Initialize Groq Client"]
+    
+    OpenAI --> LoadData["<b>Load Data</b><br/>assistai_tickets_v1_baseline.csv<br/>(25 tickets)"]
+    Groq --> LoadData
+    
+    LoadData --> IterateTickets["<b>For Each Ticket</b><br/>Loop through all tickets"]
+    
+    IterateTickets --> BuildPrompt["<b>Prompt Builder</b><br/>prompts/prompt_builder.py<br/><br/>+ base_prompt_v1.py<br/>+ fewshot_examples_v1.py<br/>(optional)"]
+    
+    BuildPrompt --> CallLLM["<b>Call LLM API</b><br/>llm_clients/openai_client.py<br/>OR<br/>llm_clients/groq_client.py<br/><br/>Parse JSON Response"]
+    
+    CallLLM --> ExtractFields["<b>Extract Fields</b><br/>- category<br/>- priority<br/>- assigned_team<br/>- confidence<br/>- latency_ms"]
+    
+    ExtractFields --> SavePredictions["<b>Save Predictions</b><br/>data/openai_predictions_v1.csv<br/>OR<br/>data/groq_predictions_v1.csv"]
+    
+    SavePredictions --> EvalPipeline["<b>Evaluation Pipeline</b><br/>run_evaluation.py"]
+    
+    EvalPipeline --> LoadForEval["<b>Load Data</b><br/>- Ground Truth Labels<br/>- Predictions<br/>- Drift Data v2"]
+    
+    LoadForEval --> EvalChoice{Evaluation<br/>Type}
+    
+    EvalChoice -->|Accuracy| Metrics["<b>Accuracy Metrics</b><br/>evaluation/metrics.py<br/><br/>- Precision<br/>- Recall<br/>- F1-Score"]
+    
+    EvalChoice -->|Confusion| Confusion["<b>Confusion Matrix</b><br/>evaluation/confusion.py<br/><br/>Shows misclassifications"]
+    
+    EvalChoice -->|Drift| Drift["<b>Drift Analysis</b><br/>evaluation/drift.py<br/><br/>- Channel Drift<br/>- Customer Type Drift<br/>- Keyword Drift<br/>(JS Divergence)"]
+    
+    EvalChoice -->|AI Judge| AIEval["<b>AI Evaluations</b><br/>evaluation/ai_eval.py<br/><br/>GPT-4o Judges Each Prediction<br/>on:<br/>- Semantic Correctness<br/>- Reasoning Quality<br/>- Confidence Calibration"]
+    
+    Metrics --> Report1["📊 Accuracy Report"]
+    Confusion --> Report1
+    Drift --> Report1
+    AIEval --> Report2["🤖 AI Eval Report"]
+    
+    Report1 --> Console1["Console Output<br/>Scores & Metrics"]
+    Report2 --> Console2["Console Output<br/>AI Judge Scores"]
+    
+    Report1 --> CSV1["data/<br/>confusion_matrix.csv"]
+    Report2 --> CSV2["data/<br/>ai_evals_*.csv"]
+    
+    Console1 --> Dashboard["📈 Demo Dashboard<br/><br/>Show:<br/>- Model Accuracy<br/>- Confusion Matrix<br/>- Drift Indicators<br/>- AI Judge Ratings"]
+    Console2 --> Dashboard
+    
+    CSV1 --> Dashboard
+    CSV2 --> Dashboard
+    
+    Dashboard --> End([Demo Complete])
+    
+    style Main fill:#4CAF50,color:#fff
+    style OpenAI fill:#FF9800,color:#fff
+    style Groq fill:#2196F3,color:#fff
+    style CallLLM fill:#FF5722,color:#fff
+    style EvalPipeline fill:#9C27B0,color:#fff
+    style AIEval fill:#E91E63,color:#fff
+    style Dashboard fill:#00BCD4,color:#fff
+    style SavePredictions fill:#4CAF50,color:#fff
+    style End fill:#4CAF50,color:#fff
+            </div>
+            <div class="info-box">
+                <strong>💡 Key Points:</strong><br>
+                • Single entry point with provider selection<br>
+                • Parallel evaluation metrics (accuracy, confusion, drift, AI judge)<br>
+                • CSV outputs for further analysis<br>
+                • AI judge adds semantic validation layer
+            </div>
+        </div>
+        
+        <!-- DIAGRAM 2: Architecture -->
+        <div class="diagram-section">
+            <h2>2️⃣ Architecture & Dependencies</h2>
+            <p class="subtitle">Module structure and how components interact</p>
+            <div class="mermaid">
+graph LR
+    subgraph Config["🔧 Configuration"]
+        direction TB
+        EC["experiment_config.py<br/>(prompt mode)"]
+        OC["openai_config.py<br/>(API keys)"]
+        GC["groq_config.py<br/>(API keys)"]
+        DC["data_config.py<br/>(paths)"]
+    end
+    
+    subgraph Prompts["📝 Prompts"]
+        direction TB
+        BP["base_prompt_v1.py<br/>(template)"]
+        FSE["fewshot_examples_v1.py<br/>(examples)"]
+        PB["prompt_builder.py<br/>(orchestrator)"]
+        BP --> PB
+        FSE --> PB
+    end
+    
+    subgraph LLMClients["🤖 LLM Clients"]
+        direction TB
+        OAC["openai_client.py"]
+        GC_["groq_client.py"]
+        GEMC["gemini_client.py"]
+    end
+    
+    subgraph Pipelines["⚙️ Pipelines"]
+        direction TB
+        OAP["run_openai_pipeline.py"]
+        GP["run_groq_pipeline.py"]
+        GEMP["run_gemini_pipeline.py"]
+    end
+    
+    subgraph Data["📊 Data"]
+        direction TB
+        CSV_IN["assistai_tickets_v1_baseline.csv"]
+        CSV_IN2["assistai_tickets_v2_drift.csv"]
+        CSV_OUT["openai_predictions_v1.csv<br/>groq_predictions_v1.csv<br/>gemini_predictions_v1.csv"]
+    end
+    
+    subgraph Evaluation["📈 Evaluation"]
+        direction TB
+        METRICS["metrics.py<br/>(accuracy, recall)"]
+        CONF["confusion.py<br/>(confusion matrix)"]
+        DRIFT["drift.py<br/>(JS divergence)"]
+        AIEVAL["ai_eval.py<br/>(GPT-4o judge)"]
+    end
+    
+    subgraph Utils["🛠️ Utilities"]
+        direction TB
+        REPORT["report_utils.py<br/>(formatting)"]
+        EVAL_MAIN["run_evaluation.py<br/>(orchestrator)"]
+        AI_EVAL_MAIN["run_ai_evals.py<br/>(standalone judge)"]
+    end
+    
+    subgraph Output["📁 Output"]
+        direction TB
+        EVALS["ai_evals_openai_v1.csv<br/>ai_evals_groq_v1.csv<br/>(AI scores)"]
+        CONSOLE["Console Reports<br/>(metrics, drift)"]
+    end
+    
+    Config --> Pipelines
+    Config --> LLMClients
+    Prompts --> Pipelines
+    
+    LLMClients --> OAP
+    LLMClients --> GP
+    LLMClients --> GEMP
+    
+    CSV_IN --> OAP
+    CSV_IN --> GP
+    CSV_IN --> GEMP
+    
+    OAP --> CSV_OUT
+    GP --> CSV_OUT
+    GEMP --> CSV_OUT
+    
+    Pipelines --> Data
+    
+    CSV_IN --> Evaluation
+    CSV_IN2 --> Evaluation
+    CSV_OUT --> Evaluation
+    
+    METRICS --> EVAL_MAIN
+    CONF --> EVAL_MAIN
+    DRIFT --> EVAL_MAIN
+    AIEVAL --> EVAL_MAIN
+    
+    AIEVAL --> AI_EVAL_MAIN
+    AI_EVAL_MAIN --> EVALS
+    
+    EVAL_MAIN --> REPORT
+    REPORT --> CONSOLE
+    
+    EVAL_MAIN --> EVALS
+    
+    CONSOLE --> Output
+    EVALS --> Output
+    
+    style Config fill:#E8F5E9
+    style Prompts fill:#F3E5F5
+    style LLMClients fill:#FFE0B2
+    style Pipelines fill:#E0F2F1
+    style Data fill:#E3F2FD
+    style Evaluation fill:#FCE4EC
+    style Utils fill:#FFF9C4
+    style Output fill:#C8E6C9
+            </div>
+            <div class="info-box">
+                <strong>💡 Key Points:</strong><br>
+                • Modular design with clear separation of concerns<br>
+                • Configuration managed centrally<br>
+                • Pluggable LLM clients (OpenAI, Groq, Gemini)<br>
+                • Evaluation metrics orchestrated through main runner
+            </div>
+        </div>
+        
+        <!-- DIAGRAM 3: AI Evaluation Engine -->
+        <div class="diagram-section">
+            <h2>3️⃣ AI Evaluation Engine (Deep Dive)</h2>
+            <p class="subtitle">How GPT-4o judges model predictions</p>
+            <div class="mermaid">
+graph TD
+    Start["🤖 AI Evaluation Engine<br/>evaluation/ai_eval.py"] --> EvalFunc["evaluate_prediction()<br/>function"]
+    
+    EvalFunc --> Input["Input:<br/>- Original Ticket<br/>- Ground Truth Labels<br/>- Model Prediction"]
+    
+    Input --> PromptBuild["Build Evaluation Prompt<br/>build_eval_prompt()"]
+    
+    PromptBuild --> PromptContent["Prompt includes:<br/>✓ Ticket description<br/>✓ Ground truth labels<br/>✓ Model prediction<br/>✓ Evaluation criteria"]
+    
+    PromptContent --> SendAPI["Send to GPT-4o API<br/>temperature=0.5<br/>max_tokens=500"]
+    
+    SendAPI --> GetResponse["Receive JSON Response<br/>from GPT-4o"]
+    
+    GetResponse --> Clean["Clean Response<br/>(strip markdown fences)"]
+    
+    Clean --> Parse["Parse JSON<br/>Extract scores"]
+    
+    Parse --> Scores["4 Evaluation Dimensions:<br/><br/>1️⃣ Semantic Correctness<br/>(0-100)<br/><br/>2️⃣ Reasoning Quality<br/>(0-100)<br/><br/>3️⃣ Confidence Calibration<br/>(0-100)<br/><br/>4️⃣ Overall Eval Score<br/>(0-100)"]
+    
+    Scores --> Boolean["2 Boolean Flags:<br/><br/>✅ Matches Ground Truth<br/>(exact match?)<br/><br/>🔄 Is Reasonable Alternative<br/>(defensible even if wrong?)"]
+    
+    Boolean --> Output["Output CSV Row:<br/>ticket_id | sem_correct | reason_qual<br/>| matches_truth | is_alt | conf_calib<br/>| overall_score | notes"]
+    
+    Output --> Report["Generate Report:<br/>print_ai_eval_report()"]
+    
+    Report --> Stats["Compute Statistics:<br/>- Average scores per dimension<br/>- Count of high/low quality<br/>- Percentage of exact matches"]
+    
+    Stats --> Console["Print to Console:<br/><br/>📊 SCORES (0-100):<br/>• Avg Semantic Correctness: X<br/>• Avg Reasoning Quality: X<br/>• Avg Confidence Calibration: X<br/>• Avg Overall Score: X<br/><br/>✅ Exact matches: X %<br/>🔄 Reasonable alternatives: X %"]
+    
+    Console --> End["✅ Complete<br/>CSV + Console Output"]
+    
+    style Start fill:#E91E63,color:#fff
+    style EvalFunc fill:#E91E63,color:#fff
+    style SendAPI fill:#FF5722,color:#fff
+    style Scores fill:#FF9800,color:#fff
+    style Boolean fill:#FF9800,color:#fff
+    style Console fill:#4CAF50,color:#fff
+    style End fill:#4CAF50,color:#fff
+            </div>
+            <div class="info-box">
+                <strong>💡 Key Points:</strong><br>
+                • GPT-4o acts as an expert evaluator/judge<br>
+                • Assesses both correctness AND reasoning quality<br>
+                • Provides actionable feedback in notes field<br>
+                • Can identify reasonable mistakes (alternative-correct classifications)
+            </div>
+        </div>
+        
+        <div class="footer">
+            <strong>PredictiveAI_ASSISTAI</strong> | Multi-LLM Ticket Classification Framework | Generated: Feb 27, 2026
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+        mermaid.contentLoaded();
+    </script>
+</body>
+</html>

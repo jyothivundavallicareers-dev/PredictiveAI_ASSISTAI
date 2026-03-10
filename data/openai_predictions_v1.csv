@@ -1,26 +1,26 @@
-ticket_id,category,priority,assigned_team,confidence,latency_ms,provider
-TCK-0001,Authentication Issue,Medium,Platform Support,0.85,4961,openai
-TCK-0002,System Outage,Critical,Platform Support,0.95,5006,openai
-TCK-0003,Authentication Issue,Medium,Platform Support,0.85,5659,openai
-TCK-0004,Payment Issue,High,Payments Support,0.9,5119,openai
-TCK-0005,Payment Issue,High,Payments Support,0.9,2754,openai
-TCK-0006,System Outage,Critical,Platform Support,0.95,4350,openai
-TCK-0007,Payment Issue,High,Payments Support,0.9,3672,openai
-TCK-0008,Security Issue,Critical,Security Operations,0.95,3145,openai
-TCK-0009,Security Issue,Critical,Security Operations,0.95,2951,openai
-TCK-0010,Authentication Issue,Medium,Platform Support,0.85,4894,openai
-TCK-0011,Payment Issue,High,Payments Support,0.9,2439,openai
-TCK-0012,Reporting Issue,Medium,Platform Support,0.85,2179,openai
-TCK-0013,Security Issue,Critical,Security Operations,0.95,3100,openai
-TCK-0014,Payment Issue,High,Payments Support,0.95,2458,openai
-TCK-0015,Authentication Issue,Medium,Platform Support,0.85,3869,openai
-TCK-0016,Feature Request,Low,Product Team,0.9,2325,openai
-TCK-0017,Performance Issue,Medium,Platform Support,0.85,2671,openai
-TCK-0018,Feature Request,Low,Product Team,0.95,3595,openai
-TCK-0019,Performance Issue,Medium,Platform Support,0.85,3073,openai
-TCK-0020,Performance Issue,Medium,Platform Support,0.9,3802,openai
-TCK-0021,System Outage,Critical,Platform Support,0.95,3252,openai
-TCK-0022,System Outage,Critical,Platform Support,0.95,3553,openai
-TCK-0023,Feature Request,Low,Product Team,0.85,2131,openai
-TCK-0024,System Outage,Critical,Platform Support,0.95,3006,openai
-TCK-0025,Notification Issue,Low,Platform Support,0.85,2839,openai
+ticket_id,category,priority,assigned_team,summary,suggested_actions,confidence,latency_ms,provider
+TCK-0001,Authentication Issue,Medium,Platform Support,User reports login failure while using the application.,"['Verify authentication service status', 'Check user account status and login logs']",0.85,3356,openai
+TCK-0002,System Outage,Critical,Platform Support,User reports the system is down while using the application.,"['Verify system status and uptime', 'Check server and application logs for errors', 'Communicate status updates to affected users']",0.95,3358,openai
+TCK-0003,Authentication Issue,Medium,Platform Support,User reports receiving invalid credentials error while using the application.,"['Verify user credentials and authentication process', 'Check authentication service logs for errors']",0.9,3100,openai
+TCK-0004,Payment Issue,High,Payments Support,User reports that payment failed while using the application on the web channel.,"['Verify payment gateway transaction logs', 'Check for any errors in payment processing', 'Confirm if payment was deducted or not']",0.9,4326,openai
+TCK-0005,Payment Issue,High,Payments Support,User reports a refund is pending while using the application.,"['Verify refund transaction status', 'Check payment gateway and refund processing logs', 'Update user on refund progress']",0.95,2484,openai
+TCK-0006,System Outage,Critical,Platform Support,User reports encountering a 503 error while using the application.,"['Investigate server status and availability', 'Check application logs for error details', 'Communicate status updates to affected users']",0.95,2361,openai
+TCK-0007,Payment Issue,High,Payments Support,User reports payment failure while using the application.,"['Verify payment gateway transaction logs', 'Check application payment processing workflow']",0.9,2143,openai
+TCK-0008,Security Issue,Critical,Security Operations,User reports unauthorized access while using the application.,"['Investigate unauthorized access incident', 'Review access logs for suspicious activity', 'Notify user of security measures']",0.95,2316,openai
+TCK-0009,Security Issue,Critical,Security Operations,User reports a suspicious login detected while using the application.,"['Investigate the suspicious login activity', 'Review login and access logs for anomalies', 'Consider locking the account if compromise is confirmed', 'Advise user on securing their account']",0.95,2384,openai
+TCK-0010,Authentication Issue,Medium,Platform Support,User reports a password reset while using the application.,"['Verify password reset process', 'Check authentication service logs']",0.85,2280,openai
+TCK-0011,Payment Issue,High,Payments Support,User reports a refund is pending while using the application.,"['Verify refund transaction status', 'Check payment gateway and refund processing logs', 'Update user on refund status']",0.9,4038,openai
+TCK-0012,Reporting Issue,Medium,Platform Support,User reports a data mismatch issue while using the application.,"['Investigate data sources and synchronization', 'Check application logs for data processing errors', 'Validate data version v1_baseline consistency']",0.85,2748,openai
+TCK-0013,Security Issue,Critical,Security Operations,User reports a suspicious login detected while using the application.,"['Investigate the suspicious login activity', 'Review authentication and access logs', 'Consider locking the affected account if compromise is confirmed']",0.95,4248,openai
+TCK-0014,Payment Issue,High,Payments Support,User reports a refund is pending while using the application.,"['Verify refund transaction status', 'Check payment gateway and refund processing logs', 'Communicate refund status to the user']",0.95,2304,openai
+TCK-0015,Authentication Issue,Medium,Platform Support,User reports login failure while using the application on the web channel.,"['Verify authentication service status', 'Check user account status and login attempt logs']",0.85,3052,openai
+TCK-0016,Feature Request,Low,Product Team,User reports a request for an export option while using the application.,"['Log as feature request', 'Notify product owner for roadmap consideration']",0.9,2695,openai
+TCK-0017,Performance Issue,Medium,Platform Support,User reports high latency while using the application on the mobile app.,"['Investigate application performance metrics', 'Check server and network latency', 'Review recent deployments or changes']",0.95,2636,openai
+TCK-0018,Feature Request,Low,Product Team,User reports a request for dark mode feature while using the application.,"['Log request in product backlog', 'Notify product owner']",0.95,2761,openai
+TCK-0019,Performance Issue,Medium,Platform Support,User reports experiencing a timeout error while using the application.,"['Investigate application logs for timeout errors', 'Check server and network performance metrics', 'Identify any recent changes that could affect response times']",0.85,2246,openai
+TCK-0020,Performance Issue,Medium,Platform Support,User reports high latency while using the application on the mobile app.,"['Investigate application performance metrics', 'Check server and network latency', 'Review recent deployments or changes']",0.9,3318,openai
+TCK-0021,System Outage,Critical,Platform Support,User reports the service is unavailable while using the application on the mobile app channel.,"['Investigate service availability and uptime', 'Check system logs for outages or failures', 'Communicate status updates to affected users']",0.95,3077,openai
+TCK-0022,System Outage,Critical,Platform Support,User reports the system is down while using the application.,"['Verify system status and uptime', 'Check server and application logs for errors', 'Communicate status updates to affected users']",0.95,3010,openai
+TCK-0023,Feature Request,Low,Product Team,User has submitted a feature request while using the application.,"['Log the feature request', 'Notify product owner for evaluation']",0.85,2164,openai
+TCK-0024,System Outage,Critical,Platform Support,User reports the service is unavailable while using the application.,"['Investigate service availability and uptime', 'Check system logs for outages or failures', 'Communicate status updates to affected users']",0.95,2231,openai
+TCK-0025,Notification Issue,Low,Platform Support,User reports that email notifications are not being received while using the application.,"['Verify email delivery logs', 'Check notification service status', ""Confirm user's email address and spam folder""]",0.85,2171,openai
